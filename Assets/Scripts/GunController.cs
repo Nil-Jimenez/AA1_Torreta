@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -59,6 +60,7 @@ public class GunController : MonoBehaviour
             Disparo();
         }
 
+
     }
 
 
@@ -73,6 +75,7 @@ public class GunController : MonoBehaviour
         //s'aplica un addforce de tipus impulse cap endavant amb una velocitat personalitzada
         rb.AddForce(boquilla.forward * fuerzaDisparo, ForceMode.Impulse);
 
+        Destroy(bala, 3);
     }
 
     private void OnDisable()
