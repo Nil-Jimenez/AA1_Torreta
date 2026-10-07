@@ -50,6 +50,7 @@ public class GunController : MonoBehaviour
 
         //mathf clamp dona un un numero entre un rang, es el limit per el gir del cano adal i abaix
         cursorY = Mathf.Clamp(cursorY, minAngl, maxAngl);
+        cursorX = Mathf.Clamp(cursorX, -60, 60);
 
         //es modifiquen les rotacions de la base i el cano cambiant la y per el cursorY i la z per el cursorY
         baseRotation.localEulerAngles = new Vector3(0f, cursorX, 0f);
