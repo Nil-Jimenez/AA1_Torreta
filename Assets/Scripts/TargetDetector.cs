@@ -8,7 +8,9 @@ public class TargetDetector : MonoBehaviour
     [SerializeField] private GameObject TargetBroken;
     [SerializeField] private float spawnTime;
     [SerializeField] private AudioSource lego;
+    [SerializeField] private PointsManager points;
 
+    public int score;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,10 +28,23 @@ public class TargetDetector : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Bullet")) return;
-        lego.Play();
+
+        if (points != null)
+        {
+            points.AddPoints(score);
+        }
+
+        if(lego != null)
+        {
+            lego.Play();
+
+        }
+
         GameObject tarjetB = Instantiate(TargetBroken, Target.position, Target.rotation);
         GetComponent<Collider>().enabled = false;
+
         TargetM.enabled = false;
+        Destroy(tarjetB, 5);
         StartCoroutine(CooldownSpawn());
     }
 

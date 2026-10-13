@@ -7,10 +7,7 @@ public class GunController : MonoBehaviour
     private InputSystem_Actions input;
     [SerializeField] private Transform baseRotation;
     [SerializeField] private Transform canoRotation;
-
     [SerializeField] private float Sensibilitat;
-    [SerializeField] private float minAngl;
-    [SerializeField] private float maxAngl;
 
     private float cursorX;
     private float cursorY;
@@ -18,6 +15,7 @@ public class GunController : MonoBehaviour
 
     [SerializeField] private GameObject balaPrefab;
     [SerializeField] private Transform boquilla;
+    [SerializeField] private Transform boquilla2;
     [SerializeField] private float fuerzaDisparo = 20f;
 
 
@@ -45,16 +43,16 @@ public class GunController : MonoBehaviour
         Vector3 CursorPosition = Mouse.current.delta.ReadValue();
     
         //posicio x i y del cursor
-        cursorX = cursorX - CursorPosition.x * Sensibilitat;
-        cursorY = cursorY - CursorPosition.y * Sensibilitat;
+        cursorX -= CursorPosition.x * Sensibilitat;
+        cursorY -= CursorPosition.y * Sensibilitat;
 
         //mathf clamp dona un un numero entre un rang, es el limit per el gir del cano adal i abaix
-        cursorY = Mathf.Clamp(cursorY, minAngl, maxAngl);
-        cursorX = Mathf.Clamp(cursorX, -60, 60);
+        cursorY = Mathf.Clamp(cursorY, -90, 40);
+        cursorX = Mathf.Clamp(cursorX, -0, 180);
 
         //es modifiquen les rotacions de la base i el cano cambiant la y per el cursorY i la z per el cursorY
         baseRotation.localEulerAngles = new Vector3(0f, cursorX, 0f);
-        canoRotation.localEulerAngles = new Vector3(0f, 0f, cursorY);
+        canoRotation.localEulerAngles = new Vector3(cursorY, 0f, 0f);
 
         if (input.Player.Jump.WasPressedThisFrame())
         {
@@ -69,14 +67,18 @@ public class GunController : MonoBehaviour
     {
         //es fa un clon del prefab bala, a la posicio i rotacio de la boquilla
         GameObject bala = Instantiate(balaPrefab, boquilla.position, boquilla.rotation);
+        GameObject bala2 = Instantiate(balaPrefab, boquilla2.position, boquilla2.rotation);
 
         //s'agafa el rigidbody del fill (ja que l'objecta pare es el que es fa servir per rotar la bala)
         Rigidbody rb = bala.GetComponentInChildren<Rigidbody>();
+        Rigidbody rb2 = bala2.GetComponentInChildren<Rigidbody>();
 
         //s'aplica un addforce de tipus impulse cap endavant amb una velocitat personalitzada
         rb.AddForce(boquilla.forward * fuerzaDisparo, ForceMode.Impulse);
+        rb2.AddForce(boquilla.forward * fuerzaDisparo, ForceMode.Impulse);
 
         Destroy(bala, 3);
+        Destroy(bala2, 3);
     }
 
     private void OnDisable()
