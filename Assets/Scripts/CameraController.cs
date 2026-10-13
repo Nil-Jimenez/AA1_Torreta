@@ -40,14 +40,17 @@ public class CameraController : MonoBehaviour
         Vector2 input = controls.Player.Move.ReadValue<Vector2>();
         xCam += input.x * sensibilidadX * Time.deltaTime;
         yCam += input.y * sensibilidadY * Time.deltaTime;
+
+
         //yCam = Mathf.Clamp(yCam - input.y * sensibilidadY * Time.deltaTime, -30f, 60f);
 
         transform.rotation = Quaternion.Euler(yCam, xCam, 0f);
 
+
         cam.position = transform.position - transform.forward * dist;
 
 
-        Ray ray = new Ray(cam.position, (camPivot.position - cam.position) * dist);
+        Ray ray = new Ray(camPivot.position, (cam.position - camPivot.position) * dist);
 
 
         if (Physics.Raycast(ray, out hit, dist, hitLayers))

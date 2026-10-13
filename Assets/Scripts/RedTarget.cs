@@ -1,11 +1,13 @@
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+using System.Collections;
+
 
 public class RedTarget : MonoBehaviour
 {
 
     [SerializeField] private PointsManager points;
     public int Points;
+    private bool col = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,14 +23,27 @@ public class RedTarget : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+
         if (!other.CompareTag("Bullet")) return;
 
-        if (points != null)
+        if (points != null && col)
         {
             points.AddPoints(Points);
         }
+        StartCoroutine(Cooldown());
 
         Destroy(other.gameObject);
 
     }
+
+    IEnumerator Cooldown()
+    {
+        col = false;
+       
+        yield return new WaitForSeconds(1);
+
+        col = true;
+
+    }
+
 }

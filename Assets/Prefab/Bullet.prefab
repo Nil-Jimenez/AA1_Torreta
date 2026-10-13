@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6724459856280044605}
   - component: {fileID: 1719395118790218850}
   - component: {fileID: 8769371090292924460}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Capsule
   m_TagString: Bullet
   m_Icon: {fileID: 0}
@@ -151,7 +151,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9004050878191592350}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bullet
   m_TagString: Bullet
   m_Icon: {fileID: 0}
