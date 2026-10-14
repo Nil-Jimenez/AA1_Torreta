@@ -7,7 +7,6 @@ public class TargetDetector : MonoBehaviour
     [SerializeField] private MeshRenderer TargetM;
     [SerializeField] private GameObject TargetBroken;
     [SerializeField] private float spawnTime;
-    [SerializeField] private AudioSource lego;
     [SerializeField] private PointsManager points;
 
     public int score;
@@ -25,26 +24,28 @@ public class TargetDetector : MonoBehaviour
     }
 
 
+
     private void OnTriggerEnter(Collider other)
     {
+        //si no es una bala, return
         if (!other.CompareTag("Bullet")) return;
 
+        //aplica punts i el so
         if (points != null)
-        {
             points.AddPoints(score);
-        }
 
-        if(lego != null)
-        {
-            lego.Play();
-
-        }
-
+       
+        //afageix en clon de la diana trencada
         GameObject tarjetB = Instantiate(TargetBroken, Target.position, Target.rotation);
-        GetComponent<Collider>().enabled = false;
 
+        //Desactiva el collider/mesh de la diana original
+        GetComponent<Collider>().enabled = false;
         TargetM.enabled = false;
+
+        //destrueix el restes de les altres dianes
         Destroy(tarjetB, 5);
+
+        //s'activa la coroutine per spawnejar la diana original amb el collider i la mesh activada
         StartCoroutine(CooldownSpawn());
     }
 

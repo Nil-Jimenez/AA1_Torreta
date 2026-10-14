@@ -8,7 +8,7 @@ public class RedTarget : MonoBehaviour
     [SerializeField] private PointsManager points;
     public int Points;
     private bool col = true;
-
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -40,7 +40,7 @@ public class RedTarget : MonoBehaviour
     {
         col = false;
        
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(0.2f);
 
         col = true;
 

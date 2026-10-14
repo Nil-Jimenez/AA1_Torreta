@@ -63,6 +63,7 @@ public class CameraController : MonoBehaviour
         else
         {
             Debug.DrawRay(ray.origin, ray.direction * dist, Color.red);
+
         }
 
 

@@ -17,6 +17,7 @@ public class GunController : MonoBehaviour
     [SerializeField] private Transform boquilla;
     [SerializeField] private Transform boquilla2;
     [SerializeField] private float fuerzaDisparo = 20f;
+    [SerializeField] private AudioSource laser;
 
 
     private void Awake()
@@ -43,7 +44,7 @@ public class GunController : MonoBehaviour
         Vector3 CursorPosition = Mouse.current.delta.ReadValue();
     
         //posicio x i y del cursor
-        cursorX -= CursorPosition.x * Sensibilitat;
+        cursorX += CursorPosition.x * Sensibilitat;
         cursorY -= CursorPosition.y * Sensibilitat;
 
         //mathf clamp dona un un numero entre un rang, es el limit per el gir del cano adal i abaix
@@ -65,6 +66,7 @@ public class GunController : MonoBehaviour
 
     private void Disparo()
     {
+        if (laser != null) laser.Play();
         //es fa un clon del prefab bala, a la posicio i rotacio de la boquilla
         GameObject bala = Instantiate(balaPrefab, boquilla.position, boquilla.rotation);
         GameObject bala2 = Instantiate(balaPrefab, boquilla2.position, boquilla2.rotation);

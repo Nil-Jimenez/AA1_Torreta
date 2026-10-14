@@ -5,6 +5,10 @@ TagManager:
   serializedVersion: 3
   tags:
   - Bullet
+  - Cube
+  - Target
+  - RedTarget
+  - MoveTarget
   layers:
   - Default
   - TransparentFX

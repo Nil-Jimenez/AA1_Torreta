@@ -22,10 +22,13 @@ public class PointsManager : MonoBehaviour
     public void AddPoints(int score)
     {
         totalScore += score;
+        if (totalScore < 0)
+        {
+            totalScore = 0;
+        }
         pointsText.text = totalScore.ToString();
 
     }
-
 
 
 }
