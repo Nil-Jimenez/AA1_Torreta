@@ -1,19 +1,9 @@
 fileFormatVersion: 2
-guid: 5d69f9ae8cd62734c8299756da66799b
+guid: 5cc031427ad2bc6489ece02ec71ffb9c
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: CompanionCube
-    second: {fileID: 2100000, guid: 25f40fedc04498b4a8aeaf6c75c40344, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Floor
-    second: {fileID: 2100000, guid: 5ade10e62a19be245bd8aac1a2f46a13, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
