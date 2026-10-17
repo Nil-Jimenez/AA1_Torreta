@@ -11,8 +11,6 @@ GameObject:
   - component: {fileID: 7406624126481148338}
   - component: {fileID: 6199706146129483180}
   - component: {fileID: 6724459856280044605}
-  - component: {fileID: 1719395118790218850}
-  - component: {fileID: 8769371090292924460}
   m_Layer: 3
   m_Name: Capsule
   m_TagString: Bullet
@@ -92,36 +90,47 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &1719395118790218850
-CapsuleCollider:
+--- !u!1 &5990965925944469229
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 328543494255915555}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9004050878191592350}
+  - component: {fileID: 11271649251398618}
+  - component: {fileID: 660907606472317926}
+  m_Layer: 3
+  m_Name: Bullet
+  m_TagString: Bullet
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9004050878191592350
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5990965925944469229}
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!54 &8769371090292924460
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0.93046457, y: 0.06044, z: 0.5658409}
+  m_LocalScale: {x: 0.5833095, y: 0.5833095, z: 0.7032519}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7406624126481148338}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!54 &11271649251398618
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 328543494255915555}
+  m_GameObject: {fileID: 5990965925944469229}
   serializedVersion: 5
   m_Mass: 1
   m_LinearDamping: 0
@@ -141,36 +150,27 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 2
---- !u!1 &5990965925944469229
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 9004050878191592350}
-  m_Layer: 3
-  m_Name: Bullet
-  m_TagString: Bullet
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &9004050878191592350
-Transform:
+  m_CollisionDetection: 0
+--- !u!136 &660907606472317926
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5990965925944469229}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.93046457, y: 0.06044, z: 0.5658409}
-  m_LocalScale: {x: 0.42814845, y: 0.42814845, z: 0.8119835}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 7406624126481148338}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+  m_Radius: 0.069615684
+  m_Height: 0.2743122
+  m_Direction: 2
+  m_Center: {x: 0.00034743693, y: -0.0017289971, z: -0.0009320167}

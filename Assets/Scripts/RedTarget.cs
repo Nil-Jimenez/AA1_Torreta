@@ -9,17 +9,6 @@ public class RedTarget : MonoBehaviour
     public int Points;
     private bool col = true;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -29,13 +18,14 @@ public class RedTarget : MonoBehaviour
         if (points != null && col)
         {
             points.AddPoints(Points);
+            StartCoroutine(Cooldown());
         }
-        StartCoroutine(Cooldown());
 
         Destroy(other.gameObject);
 
     }
 
+    //cooldown para que solo detecta una de las dos balas (solucion tonteria para una cosa que no pide el ejercicio)
     IEnumerator Cooldown()
     {
         col = false;

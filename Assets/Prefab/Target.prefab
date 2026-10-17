@@ -156,7 +156,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 393d8025202f9854c8ecdd60bd182782, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioTrigger
-  _audio: {fileID: 0}
+  audios: []
 --- !u!136 &7773847120298619464
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -176,7 +176,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.49999997
-  m_Height: 1.538315
+  m_Radius: 0.44526476
+  m_Height: 1.1962205
   m_Direction: 2
-  m_Center: {x: 0, y: 0, z: 0.26915747}
+  m_Center: {x: 0, y: 0.0077806204, z: 0.098110184}

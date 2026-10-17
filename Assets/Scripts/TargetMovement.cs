@@ -7,20 +7,9 @@ public class TargetMovement : MonoBehaviour
     [SerializeField] private float distanciaMinima;
     private int nextTarget;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     void Update()
-    {
-        Move();
-    }
-
-    void Move()
-    {
+    {   
+        //mover la posicion actual hacia la posicion del siguiente punto del array
         transform.position = Vector3.MoveTowards(transform.position, puntosMovimiento[nextTarget].position, velocidadMovimiento * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, puntosMovimiento[nextTarget].position) < distanciaMinima)
@@ -32,7 +21,8 @@ public class TargetMovement : MonoBehaviour
                 nextTarget = 0;
             }
         }
-
     }
+
+   
 
 }
